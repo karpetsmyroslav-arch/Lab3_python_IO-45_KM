@@ -8,17 +8,6 @@ RUN go mod tidy
 RUN go build -o main main.go
 
 
-FROM golang:1.18 AS builder
-
-WORKDIR /app
-
-COPY main.go .
-
-RUN go mod init guestbook
-RUN go mod tidy
-
-RUN go build -o main main.go
-
 FROM ubuntu:18.04
 
 COPY --from=builder /app/main /app/guestbook
